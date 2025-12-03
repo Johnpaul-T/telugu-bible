@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Telugu Bible Dock - johnpaul-t</title>
+<link rel="icon" href="./assets/favicon.ico"/>
+</head>
+<body>
+<div id="root"></div>
+<div id="bible-scripts">
+  <script src="./bibles/TeluguBible.js" defer></script>
+</div>
+<script src="./bibles-loaded.js" defer></script>
+<script>
+// Minimal UI to test loading (Genesis 1:1 when available)
+document.addEventListener('DOMContentLoaded', function(){
+  var root = document.getElementById('root');
+  var h = document.createElement('h2'); h.textContent = 'Telugu Bible Dock (Telugu only)';
+  var btn = document.createElement('button'); btn.textContent='Show Genesis 1:1';
+  var out = document.createElement('pre'); out.style.whiteSpace='pre-wrap';
+  btn.onclick = function(){
+    try {
+      var verse = window.TELUGU_BIBLE && window.TELUGU_BIBLE.Genesis && window.TELUGU_BIBLE.Genesis['1'] && window.TELUGU_BIBLE.Genesis['1']['1'];
+      if(verse) out.textContent = 'Genesis 1:1\n' + verse; else out.textContent = 'Verse not found.';
+    } catch(e){ out.textContent = 'Error reading verse: '+e; }
+  };
+  root.appendChild(h); root.appendChild(btn); root.appendChild(document.createElement('hr')); root.appendChild(out);
+});
+</script>
+</body>
+</html>
